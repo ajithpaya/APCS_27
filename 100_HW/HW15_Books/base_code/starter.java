@@ -32,7 +32,39 @@ class starter {
 			System.out.println();
 
 			// Your code goes here.
-
+						if(choice.equals("file")){
+				System.out.println("The file is: " + textFile);
+			}
+			else if(choice.equals("print")){
+				printsArray(arr);
+			}
+			else if(choice.equals("printBack")){
+				printsArrayBack(arr);
+			}
+			else if(choice.equals("printNum")){
+				System.out.println("How many words would you like to print?");
+				int num = sc.nextInt();
+				sc.nextLine();
+				printsNumber(arr, num);
+			}
+			else if(choice.equals("change")){
+				System.out.println("Please enter the new file name: (Ex: test.txt)");
+				textFile = sc.nextLine();
+				arr = fillArray(textFile);
+				System.out.println("The text file is now: " + textFile);
+			}
+			else if(choice.equals("check")){
+				System.out.println("What word would you like to check for?");
+				String word = sc.nextLine();
+				int count = checksArray(arr, word);
+				System.out.println("\"" + word + "\" comes up " + count + " times.");
+			}
+			else if(choice.equals("common")){
+				System.out.println("The most common word is: " + mostCommon(arr));
+			}
+			else{
+				System.out.println("Invalid Input.");
+			}
 			System.out.println("----------");
 		}
 	}
@@ -42,39 +74,49 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i = 0; i < arr.length; i++){
+		System.out.print(arr[i] + " ");
+		}
+		System.out.println();
 	}
-
-
 	/* ---------------------------------------------------------------------------------------
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i = arr.length - 1; i >= 0; i--){
+		System.out.print(arr[i] + " ");
+		}
+		System.out.println();
 	}
-
-
 	/* ---------------------------------------------------------------------------------------
 		The printsNumber method prints "num" words out of the entire given array.
 		If the number is larger than the number of words in the array, it tells the user too large and to try again.
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if(num > arr.length){
+		System.out.println("That number is too large. Please try again.");
+		return;
+		}
+		for(int i = 0; i < num; i++){
+			System.out.print(arr[i] + " ");
+		}
+		System.out.println();
 	}
-
-
 	/* ---------------------------------------------------------------------------------------
 		The checksArray method checks the given array for a given String.
 		It counts the number of occurences that the given String shows up.
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int count = 0;
+		for(int i = 0; i < arr.length; i++){
+			if(arr[i].equals(check)){
+				count++;
+			}
+		}
+		return count;
 	}
-
-
 	/* ---------------------------------------------------------------------------------------
 		The mostCommon method finds the most common word in the given array.
 		It returns the String of the most common word.
@@ -82,13 +124,28 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		String[] sorted = new String[arr.length];
+		for(int i = 0; i < arr.length; i++){
+			sorted[i] = arr[i];
+		}
+		Arrays.sort(sorted);
+		String common = "";
+		int max = 0;
+		int count = 0;
+		for(int i = 0; i < sorted.length; i++){
+			if(i > 0 && sorted[i].equals(sorted[i - 1])){
+				count++;
+			}
+			else{
+				count = 1;
+			}
+			if(count > max){
+				max = count;
+				common = sorted[i];
+			}
+		}
+		return common;
 	}
-
-
-
-
 	// ---------------------------------------------------------------------------------------
 	/*
 		The fillArray method returns an array filled of all of the words in a given text file (String).
