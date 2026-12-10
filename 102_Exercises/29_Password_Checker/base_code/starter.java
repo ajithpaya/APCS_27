@@ -29,7 +29,36 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
+    		int stren1 = 0;
+			int stren2 =0;
+			int stren3 = 0;
+			int nostren = 0;
+			for(int j=0; j < passwords.length; j++){
+			String pass = passwords[j];
+			boolean symbol = false;
+			if( pass.contains ("!")||pass.contains("@")||pass.contains("#")||pass.contains("$")){
+				symbol = true;
+			}
+			if ( pass.contains("%")||pass.contains("^")||pass.contains("&")||pass.contains("*")){
+				symbol = true;
+			}
+			if(pass.length()>=8 && symbol==true){
+				stren3++;
+			}
+			else if(pass.length( )  >= 8){
+				stren1++;
+			}
+			else if(symbol ==true) {
+				stren2++;
+			}
+			else{
+				nostren++;
+			}
+		}
+		System.out.println("There are " + stren1 + " passwords of strength 1 with 8 or more characters.");
+		System.out.println("There are "+ stren2 + " passwords of strength 2 with a special symbol.");
+		System.out.println("There are " + stren3 + " passwords of strength 3 with both strength 1 and 2.");
+		System.out.println("There are " + nostren +" passwords with no strength.");
 		
 	}
 }
